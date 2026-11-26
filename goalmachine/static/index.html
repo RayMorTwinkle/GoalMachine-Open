@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>GoalMachine Open · Workspace</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/icon.svg" alt="" width="32" height="32" />GoalMachine
+        <small>Open</small>
+      </div>
+      <button id="logout" hidden>Sign out</button>
+    </header>
+    <main>
+      <section id="gate" hidden>
+        <p class="kicker">LOCAL WORKSPACE</p>
+        <h1>Welcome back.</h1>
+        <form id="login">
+          <label for="password">Local passphrase</label
+          ><input
+            id="password"
+            type="password"
+            required
+            autocomplete="current-password"
+          /><button class="primary">Open workspace</button>
+        </form>
+      </section>
+      <div id="workspace" hidden>
+        <nav aria-label="Workspace views">
+          <button data-view="desk" aria-current="page">Desk</button
+          ><button data-view="agent">Agent</button
+          ><button data-view="memory">Memory</button
+          ><button data-view="settings">Settings</button>
+        </nav>
+        <section id="desk" class="view">
+          <div class="heading">
+            <div>
+              <p class="kicker" id="today">WORKSPACE</p>
+              <h1>Goal desk</h1>
+            </div>
+            <span id="active-count" class="stat"></span>
+          </div>
+          <div class="grid">
+            <div class="stack">
+              <article class="capture">
+                <h2>Capture a goal</h2>
+                <form id="capture-form">
+                  <label for="capture">What needs to get done?</label
+                  ><textarea
+                    id="capture"
+                    rows="2"
+                    required
+                    maxlength="240"
+                    placeholder="Send the outline tomorrow at 16:00"
+                  ></textarea>
+                  <div class="actions">
+                    <select id="parse-mode" aria-label="Deadline parser">
+                      <option value="local">Local rules</option>
+                      <option id="model-option" value="model">
+                        Use configured model
+                      </option></select
+                    ><button class="primary">Preview goal</button>
+                  </div>
+                </form>
+                <form id="draft" hidden>
+                  <h3 id="draft-title">Review draft</h3>
+                  <p id="draft-reason" class="muted"></p>
+                  <label for="goal-title">Title</label
+                  ><input id="goal-title" required maxlength="240" />
+                  <div class="fields">
+                    <div>
+                      <label for="due">Local deadline</label
+                      ><input id="due" type="datetime-local" />
+                    </div>
+                    <div>
+                      <label for="repeat">Repeat</label
+                      ><select id="repeat">
+                        <option value="once">Once</option>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="actions">
+                    <button class="primary">Save goal</button
+                    ><button id="cancel" type="button">Cancel</button>
+                  </div>
+                </form>
+              </article>
+              <article>
+                <div class="panel-title">
+                  <h2>Goal board</h2>
+                  <select id="filter" aria-label="Filter goal status">
+                    <option value="active">Active</option>
+                    <option value="paused">Paused</option>
+                    <option value="done">Completed</option>
+                    <option value="skip">Skipped</option>
+                    <option value="all">All</option>
+                  </select>
+                </div>
+                <div id="goals"></div>
+              </article>
+            </div>
+            <aside class="stack">
+              <article>
+                <div class="panel-title">
+                  <h2>Reminder inbox</h2>
+                  <span class="pulse" aria-hidden="true"></span>
+                </div>
+                <p id="reminder-status" class="muted"></p>
+                <div id="inbox"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+        <section id="agent" class="view" hidden>
+          <p class="kicker">PLANNING</p>
+          <h1>Agent</h1>
+          <div class="grid">
+            <div class="stack">
+              <article>
+                <h2>Conversation</h2>
+                <div id="messages"></div>
+                <form id="chat-form">
+                  <label for="question">Message</label
+                  ><textarea
+                    rows="3"
+                    id="question"
+                    maxlength="1500"
+                    required
+                    placeholder="What should I make time for?"
+                  ></textarea>
+                  <p class="muted" id="model-status"></p>
+                  <button class="primary">Send to model</button>
+                </form>
+              </article>
+            </div>
+            <aside>
+              <article>
+                <h2>Context preview</h2>
+                <p class="muted">
+                  Open a layer to see what the next chat request includes.
+                </p>
+                <div id="layers"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+        <section id="memory" class="view" hidden>
+          <p class="kicker">WORKSPACE RECORDS</p>
+          <h1>Memory</h1>
+          <div class="grid">
+            <article>
+              <h2>Whiteboard</h2>
+              <form id="board-form">
+                <label for="board">Working notes used by the agent</label
+                ><textarea id="board" rows="8" maxlength="6000"></textarea
+                ><button class="primary">Save notes</button>
+              </form>
+            </article>
+            <article>
+              <h2>Activity diary</h2>
+              <p class="muted">
+                Entries are recorded as you update your workspace. Showing the
+                latest 200.
+              </p>
+              <div id="diary"></div>
+            </article>
+          </div>
+        </section>
+        <section id="settings" class="view" hidden>
+          <p class="kicker">LOCAL RUNTIME</p>
+          <h1>Settings</h1>
+          <div class="grid">
+            <article>
+              <h2>Runtime</h2>
+              <dl id="runtime-info"></dl>
+              <button type="button" id="pause-reminders"></button>
+              <p class="muted">
+                Reminders run while the local server is awake. After a restart,
+                the latest eligible stage is delivered.
+              </p>
+            </article>
+            <article>
+              <h2>Model call log</h2>
+              <p class="muted">
+                Open a call to inspect its input and reply. Records are stored
+                in this workspace.
+              </p>
+              <div id="calls"></div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

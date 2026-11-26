@@ -1,0 +1,47 @@
+{
+  "before": {
+    "revision": "1c12e3ae5fb2ca4b928beb512a824a4a6f012223",
+    "migrations_applied": [
+      "001_init.sql",
+      "002_reminder_text.sql",
+      "003_report.sql",
+      "004_settings.sql",
+      "005_context.sql",
+      "006_branches.sql",
+      "007_facts_append.sql",
+      "008_drop_confidence.sql",
+      "009_drop_open_threads.sql",
+      "010_failure_tracking.sql",
+      "011_request_log.sql",
+      "012_mem_whiteboard.sql",
+      "013_mem_history_clean.sql",
+      "014_sending_indexes.sql",
+      "015_reminder_delivery.sql"
+    ],
+    "rows": {
+      "task": 1,
+      "occurrence": 2,
+      "reminder": 2
+    },
+    "data_sha256": "b26d4621e5e7a3dfc7689aa915832bba5ce9a205b6397cace0dc885f45b9c702",
+    "second_migrate": [],
+    "foreign_key_check": [],
+    "integrity_check": "ok"
+  },
+  "after": {
+    "revision": "441a516b5bec67a6c85303c3aedd1242d568b9e3",
+    "migrations_applied": [
+      "016_rolling_coverage.sql"
+    ],
+    "rows": {
+      "task": 1,
+      "occurrence": 2,
+      "reminder": 2
+    },
+    "data_sha256": "b26d4621e5e7a3dfc7689aa915832bba5ce9a205b6397cace0dc885f45b9c702",
+    "second_migrate": [],
+    "foreign_key_check": [],
+    "integrity_check": "ok"
+  },
+  "rows_preserved": true
+}

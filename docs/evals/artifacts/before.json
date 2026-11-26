@@ -1,0 +1,242 @@
+{
+  "revision": "1c12e3ae5fb2ca4b928beb512a824a4a6f012223",
+  "python": "3.13.12",
+  "sqlite": "3.51.1",
+  "source_digest": "e25a42bf55f0710429ea650908715fc6fe5a2c765c99ebd6bd0c8e548edf46ac",
+  "synthetic_clock_utc": "2026-11-25T16:30:00+00:00",
+  "rolling_scheduler": {
+    "covered_tasks": 128,
+    "select_statements": 129,
+    "new_slots": 0,
+    "query_sample": [
+      "SELECT id, recurrence_json FROM task WHERE status='active' AND recurrence_json IS NOT NULL",
+      "SELECT MAX(planned_at) AS m FROM occurrence WHERE task_id=1 AND status='pending'"
+    ]
+  },
+  "local_calendar": {
+    "passed": 3,
+    "total": 7,
+    "cases": [
+      {
+        "name": "utc_midnight_daily",
+        "input_utc": "2026-11-25T16:30:00+00:00",
+        "rule": {
+          "freq": "daily",
+          "horizon_days": 1
+        },
+        "expected": [
+          "2026-11-26"
+        ],
+        "actual": [],
+        "pass": false
+      },
+      {
+        "name": "utc_midnight_thursday",
+        "input_utc": "2026-11-25T16:30:00+00:00",
+        "rule": {
+          "freq": "weekly",
+          "byday": [
+            "TH"
+          ],
+          "horizon_days": 1
+        },
+        "expected": [
+          "2026-11-26"
+        ],
+        "actual": [],
+        "pass": false
+      },
+      {
+        "name": "utc_week_wrap",
+        "input_utc": "2026-11-29T17:00:00+00:00",
+        "rule": {
+          "freq": "weekly",
+          "byday": [
+            "MO"
+          ],
+          "horizon_days": 1
+        },
+        "expected": [
+          "2026-11-30"
+        ],
+        "actual": [],
+        "pass": false
+      },
+      {
+        "name": "utc_year_wrap",
+        "input_utc": "2026-12-31T16:30:00+00:00",
+        "rule": {
+          "freq": "daily",
+          "horizon_days": 1
+        },
+        "expected": [
+          "2027-01-01"
+        ],
+        "actual": [],
+        "pass": false
+      },
+      {
+        "name": "passed_slot",
+        "input_utc": "2026-11-26T01:00:00+00:00",
+        "rule": {
+          "horizon_days": 1
+        },
+        "expected": [],
+        "actual": [],
+        "pass": true
+      },
+      {
+        "name": "exclusive_now",
+        "input_utc": "2026-11-26T00:00:00+00:00",
+        "rule": {
+          "horizon_days": 2
+        },
+        "expected": [
+          "2026-11-27"
+        ],
+        "actual": [
+          "2026-11-27"
+        ],
+        "pass": true
+      },
+      {
+        "name": "daytime_weekly",
+        "input_utc": "2026-11-26T03:00:00+00:00",
+        "rule": {
+          "freq": "weekly",
+          "byday": [
+            "FR"
+          ],
+          "horizon_days": 3
+        },
+        "expected": [
+          "2026-11-27"
+        ],
+        "actual": [
+          "2026-11-27"
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "legacy_rules": {
+    "passed": 0,
+    "total": 4,
+    "cases": [
+      {
+        "stored_rule": "[\"daily\"]",
+        "expand_error": "AttributeError",
+        "overview_rule": [
+          "daily"
+        ],
+        "preserved": true,
+        "pass": false
+      },
+      {
+        "stored_rule": "17",
+        "expand_error": "AttributeError",
+        "overview_rule": 17,
+        "preserved": true,
+        "pass": false
+      },
+      {
+        "stored_rule": "\"weekly\"",
+        "expand_error": "AttributeError",
+        "overview_rule": "weekly",
+        "preserved": true,
+        "pass": false
+      },
+      {
+        "stored_rule": "{broken",
+        "new_slots": 1,
+        "overview_error": "JSONDecodeError",
+        "preserved": true,
+        "pass": false
+      }
+    ]
+  },
+  "daily_context": {
+    "future_filler_slots": 512,
+    "sqlite_rows_returned": 517,
+    "ids": {
+      "timed": [
+        1,
+        2
+      ],
+      "ddl": [
+        3
+      ],
+      "anytime": [
+        4
+      ]
+    },
+    "visible_correct": true,
+    "view_sha256": "dcf3d7bddfd1a8ac757f22754a53cb0d56a4c8f622264cb6a2302caaf81d9874",
+    "first_note_sha256": "c74f775b6ad01789bc4278987406ce694c70869a628fbbeb403e815d394fb964",
+    "first_note_estimated_tokens": 119
+  },
+  "collision_replay": {
+    "passed": 4,
+    "total": 4,
+    "cases": [
+      {
+        "name": "one_stage",
+        "expected": [
+          "sent"
+        ],
+        "actual": [
+          "sent"
+        ],
+        "inbox_after_retry": 1,
+        "pass": true
+      },
+      {
+        "name": "two_stages",
+        "expected": [
+          "merged",
+          "sent"
+        ],
+        "actual": [
+          "merged",
+          "sent"
+        ],
+        "inbox_after_retry": 1,
+        "pass": true
+      },
+      {
+        "name": "three_stages",
+        "expected": [
+          "merged",
+          "merged",
+          "sent"
+        ],
+        "actual": [
+          "merged",
+          "merged",
+          "sent"
+        ],
+        "inbox_after_retry": 1,
+        "pass": true
+      },
+      {
+        "name": "two_occurrences",
+        "expected": [
+          "merged",
+          "merged",
+          "sent",
+          "merged",
+          "sent"
+        ],
+        "actual": [
+          "merged",
+          "merged",
+          "sent",
+          "merged",
+          "sent"
+        ],
+        "inbox_after_retry": 1,
+        "pass": true
+      }
+    ]
+  }
+}
