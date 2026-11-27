@@ -110,8 +110,6 @@ flowchart LR
 
 ## 🚀 3 分钟本地跑起来
 
-在仓库根目录运行 `uv run --frozen --no-dev python -m app.desk` 即可体验新版目标控制台。需要 uv、Python 3.11+、Node.js 24 和 npm，首次启动自动安装依赖并构建界面。打开 <http://127.0.0.1:8766>，无需 API Key，演示数据单独保存在 `data/desk/`。
-
 需要 **Python 3.9 或更高版本**。下载源码并在终端运行：
 
 ```bash
@@ -129,8 +127,7 @@ python3 -m goalmachine
 运行公开版的测试：
 
 ```bash
-uv run --frozen pytest
-npm --prefix webapp ci && npm --prefix webapp test
+python3 -m unittest discover -s tests -v
 ```
 
 ## 📚 延伸阅读 & 许可

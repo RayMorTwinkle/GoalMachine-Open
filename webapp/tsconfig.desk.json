@@ -1,4 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "include": ["src/desk", "tests/Desk.test.tsx", "desk.config.ts"]
-}
