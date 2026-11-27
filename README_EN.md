@@ -8,6 +8,8 @@ Capture a deadline in one sentence, review the date, and keep a local record of 
 
 ## Quickstart
 
+From the repository root, run `uv run --frozen --no-dev python -m app.desk` for the new goal console. It uses uv, Python 3.11+, Node.js 24 and npm. The first launch installs dependencies and builds the UI. Open <http://127.0.0.1:8766>. Demo data lives in `data/desk/` and requires no API key.
+
 Download the source, enter the repository directory, and run one command with Python 3.9 or later. The runtime uses Python's standard library and the included web UI.
 
 ```bash
@@ -72,7 +74,8 @@ Adapters are trusted local Python code. An exception schedules a retry with back
 [Private-core report and raw JSON](docs/evals/refactor-1126-report.md)
 
 ```bash
-python3 -m unittest discover -s tests -v
+uv run --frozen pytest
+npm --prefix webapp ci && npm --prefix webapp test
 ```
 
 The suite initializes temporary workspaces and an in-process HTTP model fixture. It exercises login, preview/confirm, goal lifecycle, unavailable or ambiguous dates, oversized Unicode context, scheduling collisions, adapter retry, model calls and invalid model drafts. It uses synthetic content throughout.

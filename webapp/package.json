@@ -1,0 +1,38 @@
+{
+  "name": "goalmachine-webapp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "目标机 GoalMachine 前端（Vite + React + TypeScript）",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite --config desk.config.ts --open /desk.html",
+    "build": "npm run build:desk",
+    "lint": "eslint src --max-warnings=0 && stylelint \"src/**/*.css\"",
+    "preview": "vite preview --config desk.config.ts --open /desk.html",
+    "build:desk": "tsc -p tsconfig.desk.json && vite build --config desk.config.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.47.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.7.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.3.2",
+    "eslint": "^10.11.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^26.1.0",
+    "stylelint": "^17.15.0",
+    "stylelint-config-standard": "^40.0.0",
+    "typescript": "^5.6.2",
+    "typescript-eslint": "^8.70.1",
+    "vite": "^5.4.8",
+    "vitest": "^3.2.7"
+  }
+}
